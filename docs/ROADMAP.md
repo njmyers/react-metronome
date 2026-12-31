@@ -84,7 +84,7 @@ Sequenced for incremental shipping. **[CP]** = critical path.
 ### Phase 1 — Scaffold & port (web parity)
 
 
-#### 1. [CP] Scaffold Tauri 2 + Vite + React 18 + TypeScript app at repo root
+#### 1. [CP] Scaffold Tauri 2 + Vite + React 18 + TypeScript app at repo root (#4)
 **Labels:** `setup` · **Depends on:** none  
 Stand up the new single-app skeleton that replaces the Lerna monorepo (`web`/CRA, `native`/Expo 30, `desktop`/Electron 2, `components`, `assets`).
 - [ ] Tauri 2 + Vite + React 18 + TS scaffolded at repo root (`src/`, `src-tauri/`, `index.html`, `vite.config.ts`, `tsconfig.json`).
@@ -96,7 +96,7 @@ Stand up the new single-app skeleton that replaces the Lerna monorepo (`web`/CRA
 
 _Notes:_ Verify current Tauri 2 scaffolding (`create-tauri-app`), the conf schema and per-platform conf overlays against the latest docs before starting.
 
-#### 2. [CP] Migrate assets & SASS into src/
+#### 2. [CP] Migrate assets & SASS into src/ (#5)
 **Labels:** `setup`, `frontend` · **Depends on:** 1  
 Move audio/SVG/font/colors from `packages/assets` and SASS from `packages/web/src/sass` into `src/`.
 - [ ] mp3/svg/font imported via Vite (fingerprinted, bundled into the WebView payload).
@@ -106,7 +106,7 @@ Move audio/SVG/font/colors from `packages/assets` and SASS from `packages/web/sr
 
 _Notes:_ Only the `.mp3` files are used at runtime; the `.aif` originals don't need to ship.
 
-#### 3. [CP] Port pure timing core to TypeScript with Vitest tests
+#### 3. [CP] Port pure timing core to TypeScript with Vitest tests (#6)
 **Labels:** `frontend`, `audio`, `testing` · **Depends on:** 1  
 Extract `advance()` / `shouldBeat()` from `clock-side-effects.js` as pure functions, preserving the accumulator and remainder carry exactly.
 - [ ] `src/engine/clock.ts` is pure and framework-free (no React/zustand/Redux).
@@ -115,7 +115,7 @@ Extract `advance()` / `shouldBeat()` from `clock-side-effects.js` as pure functi
 
 _Notes:_ Source: `packages/components/src/Clock/clock-side-effects.js:13-75`. The carry `counter = prev.counter + difference - prev.ms` on a beat is the source of precision and must not change.
 
-#### 4. [CP] Implement zustand store + useClock loop
+#### 4. [CP] Implement zustand store + useClock loop (#7)
 **Labels:** `frontend`, `audio` · **Depends on:** 3  
 Replace the Redux store/reducer/actions with zustand and run the `setTimeout(1ms)` loop that writes `counter/date/beats`.
 - [ ] Store holds `date, counter, beats, ms, beat, running`; actions `start/stop/setMS/setBeat`.
@@ -125,7 +125,7 @@ Replace the Redux store/reducer/actions with zustand and run the `setTimeout(1ms
 
 _Notes:_ Map `clock-reducer.js` / `clock-actions.js` 1:1. Keep the `setTimeout` loop — don't switch it to `requestAnimationFrame` (rAF pauses when backgrounded and is refresh-rate limited); rAF may drive only the wand visual.
 
-#### 5. [CP] Port the Web Audio scheduler (useAudioScheduler)
+#### 5. [CP] Port the Web Audio scheduler (useAudioScheduler) (#8)
 **Labels:** `audio`, `frontend` · **Depends on:** 4, 2  
 Reimplement `Tick.js` behavior: 100ms lookahead, `scheduled` flag reset on `beats` change, rimshot on offbeats and cow-bell on the downbeat.
 - [ ] `fetch` + `decodeAudioData` loads the samples.
@@ -135,7 +135,7 @@ Reimplement `Tick.js` behavior: 100ms lookahead, `scheduled` flag reset on `beat
 
 _Notes:_ Source: `packages/web/src/components/Tick/Tick.js`. Reuse the `webAudioTouchUnlock` idea from `Tick.js:23`, but resume from the explicit Start/Tap press rather than passive body listeners.
 
-#### 6. Port UI components to TypeScript
+#### 6. Port UI components to TypeScript (#9)
 **Labels:** `frontend` · **Depends on:** 4  
 Reimplement Metronome / Controls / Buttons (TapButton, Switch) / Wand / Title / Layout reading the zustand store, converting Flow to TS.
 - [ ] BPM/beat inputs (30–400), Start/Stop switch and TapButton render and wire to the store.
@@ -143,7 +143,7 @@ Reimplement Metronome / Controls / Buttons (TapButton, Switch) / Wand / Title / 
 
 _Notes:_ Sources under `packages/web/src/components/`. The `packages/native/*` components are archived, not ported.
 
-#### 7. Port Rotator (wand rotation) and Tap (tap tempo)
+#### 7. Port Rotator (wand rotation) and Tap (tap tempo) (#10)
 **Labels:** `frontend`, `audio`, `testing` · **Depends on:** 4, 6  
 Port the `bezier(counter/ms) * parity(beats)` wand rotation and the tap-tempo averaging (last 3 intervals, 2s reset).
 - [ ] Wand animates with the beat.
@@ -152,7 +152,7 @@ Port the `bezier(counter/ms) * parity(beats)` wand rotation and the tap-tempo av
 
 _Notes:_ Sources: `packages/components/src/Rotator/Rotator.js`, `packages/components/src/Tap/Tap.js`.
 
-#### 8. [CP] Web parity milestone + lint/format config
+#### 8. [CP] Web parity milestone + lint/format config (#11)
 **Labels:** `frontend`, `setup` · **Depends on:** 5, 6, 7  
 Confirm the Vite build matches the original app's behavior and set up eslint/prettier.
 - [ ] Start/stop, BPM clamp, tap, audio and wand all work in `vite preview`.
@@ -161,13 +161,13 @@ Confirm the Vite build matches the original app's behavior and set up eslint/pre
 ### Phase 2 — CI & desktop
 
 
-#### 9. [CP] CI: lint, typecheck, test and web build
+#### 9. [CP] CI: lint, typecheck, test and web build (#12)
 **Labels:** `ci` · **Depends on:** 8  
 GitHub Actions gate for every pull request.
 - [ ] `ci.yml` runs `tsc --noEmit`, eslint, `vitest run` and `vite build` on `ubuntu-latest`.
 - [ ] Green on PRs.
 
-#### 10. (Optional) Playwright smoke tests for the web preview
+#### 10. (Optional) Playwright smoke tests for the web preview (#13)
 **Labels:** `testing`, `ci` · **Depends on:** 8  
 Headless UI checks against `vite preview`.
 - [ ] Tests for start/stop toggle, BPM clamp and tap.
@@ -175,13 +175,13 @@ Headless UI checks against `vite preview`.
 
 _Notes:_ Audio timing can't be meaningfully asserted in headless CI; the Vitest timing tests cover that.
 
-#### 11. [CP] Desktop build + macOS app bundle
+#### 11. [CP] Desktop build + macOS app bundle (#14)
 **Labels:** `macos`, `release` · **Depends on:** 8  
 Configure the desktop window and bundling in `tauri.conf.json`.
 - [ ] `tauri build` produces a runnable macOS app.
 - [ ] Window sized; icons set; identifier `com.nickmyers.metronome`.
 
-#### 12. macOS code signing + notarization (DMG)
+#### 12. macOS code signing + notarization (DMG) (#15)
 **Labels:** `macos`, `release` · **Depends on:** 11  
 Developer ID signing and notarization for direct distribution; also de-risks the Mac App Store path.
 - [ ] Signed, notarized DMG opens without a Gatekeeper warning.
@@ -190,7 +190,7 @@ Developer ID signing and notarization for direct distribution; also de-risks the
 ### Phase 3 — Mobile
 
 
-#### 13. [CP] iOS: tauri ios init + run on simulator/device
+#### 13. [CP] iOS: tauri ios init + run on simulator/device (#16)
 **Labels:** `ios`, `setup` · **Depends on:** 8  
 Generate the Xcode project and get the app running on iOS.
 - [ ] `src-tauri/gen/apple` committed.
@@ -198,7 +198,7 @@ Generate the Xcode project and get the app running on iOS.
 
 _Notes:_ Requires macOS + Xcode.
 
-#### 14. [CP] iOS audio session fix (AVAudioSession .playback)
+#### 14. [CP] iOS audio session fix (AVAudioSession .playback) (#17)
 **Labels:** `ios`, `audio` · **Depends on:** 13, 5  
 Set the audio session category natively so the metronome isn't silenced by the ringer switch. **Highest-risk item in the roadmap.**
 - [ ] Metronome audible on a real device with the ringer switch OFF.
@@ -207,7 +207,7 @@ Set the audio session category natively so the metronome isn't silenced by the r
 
 _Notes:_ WKWebView audio is muted by the hardware switch unless `AVAudioSession` is set to `.playback` natively (Swift glue or a Tauri plugin). Check whether a community plugin already exists.
 
-#### 15. Android: tauri android init + run + audio focus
+#### 15. Android: tauri android init + run + audio focus (#18)
 **Labels:** `android`, `setup`, `audio` · **Depends on:** 8, 5  
 Generate the Gradle project, verify audio in the system WebView and request audio focus.
 - [ ] `tauri android dev` runs on an emulator/device.
@@ -218,7 +218,7 @@ _Notes:_ Requires Android Studio, SDK and NDK.
 ### Phase 4 — Store submission
 
 
-#### 16. Apple developer account, certificates & provisioning
+#### 16. Apple developer account, certificates & provisioning (#19)
 **Labels:** `ios`, `macos`, `release` · **Depends on:** 13  
 Enroll in the Apple Developer Program and create the App IDs, certificates and profiles for iOS and Mac.
 - [ ] App Store Connect records for the iOS and Mac apps under `com.nickmyers.metronome`.
@@ -226,7 +226,7 @@ Enroll in the Apple Developer Program and create the App IDs, certificates and p
 
 _Notes:_ Apple Developer Program is $99/yr.
 
-#### 17. Google Play developer account & signing
+#### 17. Google Play developer account & signing (#20)
 **Labels:** `android`, `release` · **Depends on:** 15  
 Create the Play Console account and app, set up Play App Signing and a service account for CI.
 - [ ] Play Console app created; signed AAB uploadable.
@@ -234,13 +234,13 @@ Create the Play Console account and app, set up Play App Signing and a service a
 
 _Notes:_ Google Play registration is a one-time $25.
 
-#### 18. [CP] iOS App Store listing + first TestFlight build
+#### 18. [CP] iOS App Store listing + first TestFlight build (#21)
 **Labels:** `ios`, `release` · **Depends on:** 14, 16  
 Metadata, screenshots, privacy details and the first build upload.
 - [ ] Build uploaded to App Store Connect and available in TestFlight.
 - [ ] Listing complete.
 
-#### 19. Mac App Store listing + submission (sandbox entitlements)
+#### 19. Mac App Store listing + submission (sandbox entitlements) (#22)
 **Labels:** `macos`, `release` · **Depends on:** 11, 16  
 Mac App Store entitlements, signing and listing.
 - [ ] Sandboxed build accepted by App Store Connect.
@@ -248,13 +248,13 @@ Mac App Store entitlements, signing and listing.
 
 _Notes:_ Mac App Store bundling via Tauri is less turnkey than a notarized DMG; budget extra time.
 
-#### 20. Google Play listing + internal-testing release
+#### 20. Google Play listing + internal-testing release (#23)
 **Labels:** `android`, `release` · **Depends on:** 17  
 Store listing, content rating and an AAB on the internal testing track.
 - [ ] AAB on the internal testing track.
 - [ ] Listing + content rating complete.
 
-#### 21. Release CI: store-build workflows on macOS runners
+#### 21. Release CI: store-build workflows on macOS runners (#24)
 **Labels:** `ci`, `release` · **Depends on:** 16, 17  
 Tag- or manually-triggered workflows that build and sign iOS, Mac and Android with secrets.
 - [ ] `macos-latest` workflow builds + signs iOS and Mac; Android AAB built.
