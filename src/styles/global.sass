@@ -1,0 +1,23 @@
+@use 'colors'
+
+// Bundled because the Tauri CSP blocks Google Fonts. The original app only
+// loaded the regular weight, so avoid bold text or add Lato-Bold first.
+@font-face
+  font-family: 'Lato'
+  src: url('../assets/lato/Lato-Regular.ttf') format('truetype')
+  font-style: normal
+  font-weight: 400
+  font-display: swap
+
+html
+  box-sizing: border-box
+
+*, *::before, *::after
+  box-sizing: inherit
+
+body
+  margin: 0
+  color: colors.$white
+  background: colors.$blue
+  font-family: 'Lato', sans-serif
+  text-shadow: 1px 1px 7px rgba(colors.$black, 0.2)

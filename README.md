@@ -34,10 +34,12 @@ Netlify builds a preview of the web app for each pull request using `netlify.tom
 ### Layout
 
 - `src/`: React and TypeScript frontend
+  - `assets/`: sounds, artwork and the Lato font. Only files that are imported end up in the build.
+  - `styles/`: SASS, with the palette in `colors.sass`
 - `src-tauri/`: Rust shell, Tauri config, capabilities and icons
 - `public/`: files served as they are
 - `docs/`: roadmap
-- `archive/`: the original 2018 web (Create React App), native (Expo) and desktop (Electron) apps with their shared packages. Kept for reference while porting; not installed or built.
+- `archive/`: the original 2018 web (Create React App), native (Expo) and desktop (Electron) apps with their shared packages. Kept for reference while porting; not installed or built. Files the new app uses have moved to `src/`.
 
 ## Inspiration
 

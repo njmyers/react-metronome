@@ -1,0 +1,28 @@
+// Breakpoints from the original app. Use with `@use 'mixins'`, then
+// `+mixins.tablet`.
+
+$desktop-width: 1440px
+$laptop-width: 1240px
+$tablet-width: 768px
+$large-phone-width: 600px
+$small-phone-width: 200px
+
+=desktop
+  @media (min-width: $desktop-width)
+    @content
+
+=tablet
+  @media (min-width: $tablet-width) and (max-width: $laptop-width - 1)
+    @content
+
+=all-phone
+  @media (min-width: $small-phone-width) and (max-width: $tablet-width - 1)
+    @content
+
+=large-phone
+  @media (min-width: $large-phone-width) and (max-width: $tablet-width - 1)
+    @content
+
+=small-phone
+  @media (min-width: $small-phone-width) and (max-width: $large-phone-width - 1)
+    @content
