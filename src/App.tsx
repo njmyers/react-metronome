@@ -1,9 +1,14 @@
-import './App.css';
+import base from './assets/base.svg';
+import wand from './assets/wand.svg';
+import './styles/placeholder.sass';
 
 function App() {
   return (
     <main className="placeholder">
-      <img src="/icon.svg" alt="" width="160" height="160" />
+      <figure className="placeholder_figure">
+        <img src={base} alt="" width="100" height="150" />
+        <img src={wand} alt="" width="100" height="150" />
+      </figure>
       <h1>Metronome</h1>
       <p>Coming soon.</p>
     </main>

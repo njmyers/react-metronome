@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200">
-  <!-- archive/assets/base.svg and wand.svg on the app's background colour.
+  <!-- src/assets/base.svg and wand.svg on the app's background colour.
        Regenerate src-tauri/icons with: npm run tauri icon public/icon.svg -->
   <rect width="200" height="200" fill="#1b3867" />
   <g transform="translate(50 25)" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
