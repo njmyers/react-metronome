@@ -1,10 +1,45 @@
 # Metronome
 
+A precise metronome, being rebuilt as a single [Tauri 2](https://v2.tauri.app/) app for the web, iOS, macOS and Android. The app is currently a placeholder; [docs/ROADMAP.md](docs/ROADMAP.md) has the plan and its progress is tracked in the repo's issues.
+
+## Development
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 24 (22.12 or later also works) and npm
+- For the desktop app: [Rust](https://www.rust-lang.org/tools/install) and the [Tauri system dependencies](https://v2.tauri.app/start/prerequisites/) for your OS
+
+### Commands
+
+Run `npm ci` first.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Serve the web app at http://localhost:1420 |
+| `npm run tauri dev` | Run the desktop app with hot reload |
+| `npm run typecheck` | Check types |
+| `npm run build` | Check types and build the web app into `dist/` |
+| `npm run preview` | Serve the built web app |
+| `npm run tauri build` | Build the desktop app and its installers |
+| `npm run tauri icon public/icon.svg` | Regenerate the app icons in `src-tauri/icons/` |
+
+Netlify builds a preview of the web app for each pull request using `netlify.toml`. Production deploys are paused there until the new app matches the original, which stays live in the meantime.
+
+### Layout
+
+- `src/`: React and TypeScript frontend
+- `src-tauri/`: Rust shell, Tauri config, capabilities and icons
+- `public/`: files served as they are
+- `docs/`: roadmap
+- `archive/`: the original 2018 web (Create React App), native (Expo) and desktop (Electron) apps with their shared packages. Kept for reference while porting; not installed or built.
+
 ## Inspiration
 
 For a long time I've been frustrated by digital metronomes. They are usually quite imprecise timekeepers when compared with the regularity of a nice [quartz crystal](https://www.samash.com/matrix-mr500-compact-quartz-metronome-mmr500). They also lack the charm associated with an old school [wind-up version](https://en.wikipedia.org/wiki/Metronome). This project is an attempt to bridge the gap and give the digital metronome some of the qualities of their real-world equivalents.
 
 ## Technical Explanation
+
+This describes the original app, now in `archive/`. The new app will keep the same timing and audio design.
 
 ### Loops
 

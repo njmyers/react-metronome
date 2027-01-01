@@ -1,41 +1,28 @@
 {
-  "name": "root",
+  "name": "react-metronome",
   "private": true,
-  "scripts": {
-    "bootstrap": "lerna bootstrap && lerna link",
-    "prebuild-web": "lerna bootstrap && lerna link",
-    "build-web": "lerna run build --scope=\"@metronome/web\"",
-    "build-native": "lerna run build --scope=\"@metronome/native\"",
-    "lerna": "lerna"
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
   },
-  "workspaces": {
-    "packages": [
-      "packages/*"
-    ],
-    "nohoist": [
-      "**/redux-thunk",
-      "**/redux-thunk/**",
-      "**/react-redux",
-      "**/react-redux/**",
-      "**/redux",
-      "**/redux/**",
-      "**/react",
-      "**/react/**",
-      "**/react-dom",
-      "**/react-dom/**",
-      "**/react-native",
-      "**/react-native/**",
-      "**/native",
-      "**/native/**",
-      "**/expo",
-      "**/expo/**",
-      "**/electron",
-      "**/concurrently",
-      "**/bezier",
-      "**/fast-memoize"
-    ]
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "lerna": "^3.3.2"
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6"
   }
 }

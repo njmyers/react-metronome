@@ -1,7 +1,15 @@
 [build]
-  publish = "packages/web/build"
-  command = "yarn build-web"
-  environment = { YARN_VERSION = '1.9.4' }
+  publish = "dist"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Keep the original app live until the new one matches it (roadmap story 8, #11).
+# A failed production build leaves the current site up; previews still build.
+# Remove this block to start deploying the new app.
+[context.production]
+  command = "echo 'Production deploys are paused until web parity (#11)' && exit 1"
 
 [[redirects]]
   from = "/*"
