@@ -1,4 +1,5 @@
 archive/
 dist/
+docs/ROADMAP.md
 src-tauri/gen/
 src-tauri/target/

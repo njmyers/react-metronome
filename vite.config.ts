@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 // @ts-expect-error type error without @types/node package
 import process from 'node:process';
@@ -17,6 +17,11 @@ export default defineConfig({
   // which would pick up the old apps in archive/.
   optimizeDeps: {
     entries: ['index.html'],
+  },
+
+  // Keep Vitest out of the old tests in archive/.
+  test: {
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 
   server: {

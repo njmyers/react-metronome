@@ -6,21 +6,25 @@ A precise metronome, being rebuilt as a single [Tauri 2](https://v2.tauri.app/) 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 24 (22.12 or later also works) and npm
+- [Node.js](https://nodejs.org/) 24 (22.13 or later also works) and npm
 - For the desktop app: [Rust](https://www.rust-lang.org/tools/install) and the [Tauri system dependencies](https://v2.tauri.app/start/prerequisites/) for your OS
 
 ### Commands
 
 Run `npm ci` first.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Serve the web app at http://localhost:1420 |
-| `npm run tauri dev` | Run the desktop app with hot reload |
-| `npm run typecheck` | Check types |
-| `npm run build` | Check types and build the web app into `dist/` |
-| `npm run preview` | Serve the built web app |
-| `npm run tauri build` | Build the desktop app and its installers |
+| Command                              | What it does                                   |
+| ------------------------------------ | ---------------------------------------------- |
+| `npm run dev`                        | Serve the web app at http://localhost:1420     |
+| `npm run tauri dev`                  | Run the desktop app with hot reload            |
+| `npm run typecheck`                  | Check types                                    |
+| `npm run lint`                       | Lint with ESLint; warnings fail too            |
+| `npm run format`                     | Format files with Prettier                     |
+| `npm run format:check`               | Check formatting without changing files        |
+| `npm test`                           | Run the unit tests once                        |
+| `npm run build`                      | Check types and build the web app into `dist/` |
+| `npm run preview`                    | Serve the built web app                        |
+| `npm run tauri build`                | Build the desktop app and its installers       |
 | `npm run tauri icon public/icon.svg` | Regenerate the app icons in `src-tauri/icons/` |
 
 Netlify builds a preview of the web app for each pull request using `netlify.toml`. Production deploys are paused there until the new app matches the original, which stays live in the meantime.
