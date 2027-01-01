@@ -27,6 +27,8 @@ Run `npm ci` first.
 | `npm run tauri build`                | Build the desktop app and its installers       |
 | `npm run tauri icon public/icon.svg` | Regenerate the app icons in `src-tauri/icons/` |
 
+GitHub Actions runs the formatting, lint, type, test and build checks on every pull request and push to `master` (`.github/workflows/ci.yml`), using the Node.js version in `.nvmrc`.
+
 Netlify builds a preview of the web app for each pull request using `netlify.toml`. Production deploys are paused there until the new app matches the original, which stays live in the meantime.
 
 ### Layout
