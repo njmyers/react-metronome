@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { advance, shouldBeat, type ClockState } from './clock';
+import { Clock, type ClockState } from './clock';
 
 const startAt = (date: number, ms: number): ClockState => ({
   date,
@@ -19,7 +19,7 @@ const expectRun = (start: ClockState, steps: Step[]) => {
       state = { ...state, ...step };
       return step;
     }
-    state = { ...state, ...advance(state, step[0]) };
+    state = { ...state, ...Clock.advance(state, step[0]) };
     return [state.date, state.counter, state.beats];
   });
   expect(actual).toEqual(steps);
@@ -28,7 +28,7 @@ const expectRun = (start: ClockState, steps: Step[]) => {
 // The expected values were recorded by running the original
 // archive/components/src/Clock/clock-side-effects.js on the same `now`
 // sequences. They are exact, rounding included: don't round or recompute them.
-describe('advance matches the original', () => {
+describe('Clock.advance matches the original', () => {
   test('over an ordinary run', () => {
     expectRun(startAt(1000.3, 500), [
       [1101.4, 101.10000000000014, 0],
@@ -162,9 +162,10 @@ test.each([
   { counter: NaN, ms: 500, expected: false },
   { counter: 500, ms: NaN, expected: false },
 ])(
-  'shouldBeat is $expected at $counter of $ms ms',
+  'starting a beat is $expected at $counter of $ms ms',
   ({ counter, ms, expected }) => {
-    expect(shouldBeat({ counter, ms })).toBe(expected);
+    const { beats } = Clock.advance({ date: 0, counter, beats: 0, ms }, 1);
+    expect(beats).toBe(expected ? 1 : 0);
   }
 );
 
@@ -177,7 +178,7 @@ test('never drifts at a constant tempo', () => {
   // About 35 minutes of irregular frames.
   for (let i = 0; i < 100_000; i++) {
     const now = state.date + gaps[i % gaps.length];
-    state = { ...state, ...advance(state, now) };
+    state = { ...state, ...Clock.advance(state, now) };
     const elapsed = state.date - start.date;
     const counted = state.beats * state.ms + state.counter;
     worst = Math.max(worst, Math.abs(elapsed - counted));
