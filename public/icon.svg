@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200">
+  <!-- archive/assets/base.svg and wand.svg on the app's background colour.
+       Regenerate src-tauri/icons with: npm run tauri icon public/icon.svg -->
+  <rect width="200" height="200" fill="#1b3867" />
+  <g transform="translate(50 25)" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#ffffff" d="M27 10 H 73 L 90 140 H 10 Z" />
+    <g stroke="#82a2c1">
+      <path d="M50 13 V 125" />
+      <polygon fill="#82a2c1" points="46 40, 54 40, 50 53" />
+    </g>
+  </g>
+</svg>
