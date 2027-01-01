@@ -23,7 +23,7 @@ Run `npm ci` first.
 | `npm run tauri build` | Build the desktop app and its installers |
 | `npm run tauri icon public/icon.svg` | Regenerate the app icons in `src-tauri/icons/` |
 
-Netlify builds and deploys the web app using `netlify.toml`.
+Netlify builds a preview of the web app for each pull request using `netlify.toml`. Production deploys are paused there until the new app matches the original, which stays live in the meantime.
 
 ### Layout
 
