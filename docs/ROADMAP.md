@@ -34,7 +34,7 @@ react-metronome/
 │  │  ├─ rotator.ts           # bezier wand rotation (from Rotator.js)
 │  │  └─ tap.ts               # tap tempo (from Tap.js)
 │  ├─ store/metronome.ts      # zustand store (replaces Redux)
-│  ├─ assets/                 # mp3 + svg + lato + colors (from packages/assets)
+│  ├─ assets/                 # mp3 + svg + lato + colors (from archive/assets)
 │  └─ styles/                 # SASS (colors.sass from web/src/sass)
 ├─ src-tauri/                 # Cargo, tauri.conf.json, capabilities/, icons/, gen/{apple,android}, src/
 ├─ archive/                   # old web/ native/ desktop/ components/ for reference
@@ -45,7 +45,7 @@ react-metronome/
 ## Migration guidance (applies across the stories)
 
 - **Preserve the timing math bit-for-bit.** Extract pure `advance(prev, now)` / `shouldBeat(state)`
-  from `packages/components/src/Clock/clock-side-effects.js:13-75` into `engine/clock.ts`. The
+  from `archive/components/src/Clock/clock-side-effects.js:13-75` into `engine/clock.ts`. The
   accumulator with remainder carry (`counter = prev.counter + difference - prev.ms` on a beat) is
   the source of precision and must not change. Cover it with Vitest against fixed `now` sequences.
 - **Keep the two-clock design.** The `setTimeout(1ms)` loop only keeps `counter` fresh; the Web
@@ -54,7 +54,7 @@ react-metronome/
   refresh-rate limited); rAF may drive only the wand visual.
 - **zustand store** mirrors the Redux shape exactly: `date, counter, beats, ms, beat, running`
   plus actions `start/stop/setMS/setBeat`. Map `clock-reducer.js` / `clock-actions.js` 1:1.
-- **Audio scheduler** ports `packages/web/src/components/Tick/Tick.js` behavior verbatim: 100ms
+- **Audio scheduler** ports `archive/web/src/components/Tick/Tick.js` behavior verbatim: 100ms
   lookahead, `scheduled` flag reset on `beats` change, `beats % beat !== 0 ? rimshot : cow-bell`.
   Replace XHR with `fetch().arrayBuffer()` + `decodeAudioData`. Resume the `AudioContext` on the
   explicit Start/Tap gesture (the `webAudioTouchUnlock` idea from `Tick.js:23`).
@@ -67,11 +67,11 @@ react-metronome/
   init|dev|build`, the `src-tauri/gen/{apple,android}` layout, per-platform conf overlays, MAS bundling.
 
 ### Critical files to reference
-- `packages/components/src/Clock/clock-side-effects.js` — timing accumulator (port verbatim)
-- `packages/components/src/Clock/clock-reducer.js` / `clock-actions.js` — state shape → zustand
-- `packages/web/src/components/Tick/Tick.js` — Web Audio scheduler + gesture unlock
-- `packages/components/src/Rotator/Rotator.js` — wand rotation; `packages/components/src/Tap/Tap.js` — tap tempo
-- `packages/assets/` — audio/SVG/font/colors to migrate into `src/assets`
+- `archive/components/src/Clock/clock-side-effects.js` — timing accumulator (port verbatim)
+- `archive/components/src/Clock/clock-reducer.js` / `clock-actions.js` — state shape → zustand
+- `archive/web/src/components/Tick/Tick.js` — Web Audio scheduler + gesture unlock
+- `archive/components/src/Rotator/Rotator.js` — wand rotation; `archive/components/src/Tap/Tap.js` — tap tempo
+- `archive/assets/` — audio/SVG/font/colors to migrate into `src/assets`
 
 ---
 
@@ -98,7 +98,7 @@ _Notes:_ Verify current Tauri 2 scaffolding (`create-tauri-app`), the conf schem
 
 #### 2. [CP] Migrate assets & SASS into src/ (#5)
 **Labels:** `setup`, `frontend` · **Depends on:** 1  
-Move audio/SVG/font/colors from `packages/assets` and SASS from `packages/web/src/sass` into `src/`.
+Move audio/SVG/font/colors from `archive/assets` and SASS from `archive/web/src/sass` into `src/`.
 - [ ] mp3/svg/font imported via Vite (fingerprinted, bundled into the WebView payload).
 - [ ] `colors.sass` compiles; SASS pipeline wired into Vite.
 - [ ] Asset type declarations added (`declare module '*.mp3'`, `'*.svg'`).
@@ -113,7 +113,7 @@ Extract `advance()` / `shouldBeat()` from `clock-side-effects.js` as pure functi
 - [ ] Vitest covers beat boundaries and the remainder carry against reference `now` sequences.
 - [ ] Output matches the original timing behavior.
 
-_Notes:_ Source: `packages/components/src/Clock/clock-side-effects.js:13-75`. The carry `counter = prev.counter + difference - prev.ms` on a beat is the source of precision and must not change.
+_Notes:_ Source: `archive/components/src/Clock/clock-side-effects.js:13-75`. The carry `counter = prev.counter + difference - prev.ms` on a beat is the source of precision and must not change.
 
 #### 4. [CP] Implement zustand store + useClock loop (#7)
 **Labels:** `frontend`, `audio` · **Depends on:** 3  
@@ -133,7 +133,7 @@ Reimplement `Tick.js` behavior: 100ms lookahead, `scheduled` flag reset on `beat
 - [ ] `AudioContext` resumes on a user gesture (Start/Tap).
 - [ ] Audible and on-beat in desktop dev.
 
-_Notes:_ Source: `packages/web/src/components/Tick/Tick.js`. Reuse the `webAudioTouchUnlock` idea from `Tick.js:23`, but resume from the explicit Start/Tap press rather than passive body listeners.
+_Notes:_ Source: `archive/web/src/components/Tick/Tick.js`. Reuse the `webAudioTouchUnlock` idea from `Tick.js:23`, but resume from the explicit Start/Tap press rather than passive body listeners.
 
 #### 6. Port UI components to TypeScript (#9)
 **Labels:** `frontend` · **Depends on:** 4  
@@ -141,7 +141,7 @@ Reimplement Metronome / Controls / Buttons (TapButton, Switch) / Wand / Title / 
 - [ ] BPM/beat inputs (30–400), Start/Stop switch and TapButton render and wire to the store.
 - [ ] SASS styling matches the original.
 
-_Notes:_ Sources under `packages/web/src/components/`. The `packages/native/*` components are archived, not ported.
+_Notes:_ Sources under `archive/web/src/components/`. The `archive/native/*` components are archived, not ported.
 
 #### 7. Port Rotator (wand rotation) and Tap (tap tempo) (#10)
 **Labels:** `frontend`, `audio`, `testing` · **Depends on:** 4, 6  
@@ -150,7 +150,7 @@ Port the `bezier(counter/ms) * parity(beats)` wand rotation and the tap-tempo av
 - [ ] Vitest covers tap averaging and reset.
 - [ ] Tapping updates BPM.
 
-_Notes:_ Sources: `packages/components/src/Rotator/Rotator.js`, `packages/components/src/Tap/Tap.js`.
+_Notes:_ Sources: `archive/components/src/Rotator/Rotator.js`, `archive/components/src/Tap/Tap.js`.
 
 #### 8. [CP] Web parity milestone + lint/format config (#11)
 **Labels:** `frontend`, `setup` · **Depends on:** 5, 6, 7  
