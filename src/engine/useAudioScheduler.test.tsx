@@ -85,8 +85,10 @@ const logError = vi.fn();
 
 let useMetronome: typeof import('../store/metronome').useMetronome;
 let AudioScheduler: typeof import('./audioScheduler').AudioScheduler;
+let App: typeof import('../App').default;
 let Component: () => ReactNode;
 let renders: number;
+let container: HTMLElement;
 let root: Root;
 
 const metronome = () => useMetronome.getState();
@@ -126,6 +128,7 @@ beforeEach(async () => {
   vi.resetModules();
   ({ useMetronome } = await import('../store/metronome'));
   ({ AudioScheduler } = await import('./audioScheduler'));
+  ({ default: App } = await import('../App'));
   const { useClock } = await import('./useClock');
   const { useAudioScheduler } = await import('./useAudioScheduler');
   Component = () => {
@@ -137,11 +140,14 @@ beforeEach(async () => {
 
   // Also fakes performance.now(), which moves along with the timers.
   vi.useFakeTimers();
-  root = createRoot(document.createElement('div'));
+  container = document.createElement('div');
+  document.body.append(container);
+  root = createRoot(container);
 });
 
 afterEach(() => {
   act(() => root.unmount());
+  container.remove();
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
@@ -396,6 +402,27 @@ describe('loading', () => {
 });
 
 describe('the audio context', () => {
+  test('resumes inside the click on Start', async () => {
+    await mount(<App />);
+    const button = container.querySelector('button')!;
+    expect(button.textContent).toBe('Start');
+
+    let resumed = false;
+    act(() => {
+      button.click();
+      // Still in the same call: nothing asynchronous has run yet.
+      resumed = contexts[0]?.resume.mock.calls.length === 1;
+    });
+    expect(resumed).toBe(true);
+    expect(button.textContent).toBe('Stop');
+
+    await run(1010);
+    expect(clicks).toHaveLength(1);
+    act(() => button.click());
+    expect(button.textContent).toBe('Start');
+    expect(metronome().running).toBe(false);
+  });
+
   test('can be resumed by another gesture, such as a tap', async () => {
     await mount();
     AudioScheduler.resume();

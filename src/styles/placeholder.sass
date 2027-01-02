@@ -1,3 +1,4 @@
+@use 'colors'
 @use 'mixins'
 
 .placeholder
@@ -14,6 +15,21 @@
 
     +mixins.small-phone
       font-size: 2.5em
+
+  button
+    min-width: 8em
+    padding: 0.75em 1.5em
+    border: 2px solid colors.$white
+    border-radius: 2em
+    color: colors.$white
+    background: none
+    font: inherit
+    font-size: 1.25em
+    cursor: pointer
+
+    &:focus-visible
+      outline: 2px solid colors.$white
+      outline-offset: 4px
 
   // The wand is drawn to sit on top of the base.
   &_figure
