@@ -1,0 +1,27 @@
+@use '../styles/mixins'
+
+#root
+  display: flex
+  justify-content: center
+  // Keeps clear of notches and rounded corners. Zero everywhere else.
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+
+.page
+  display: flex
+  flex-direction: column
+  align-items: center
+  width: 100%
+  max-width: 1000px
+  padding: 3rem 3rem 6rem
+  // The wand may swing past the edges.
+  overflow: hidden
+
+  +mixins.small-phone
+    padding: 1.5rem 2rem
+
+  // The controls go beside the figure, so that both fit on the screen.
+  +mixins.landscape-phone
+    display: grid
+    grid-template-columns: 1fr auto
+    column-gap: 3rem
+    padding: 1rem 2rem

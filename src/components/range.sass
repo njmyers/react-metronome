@@ -1,0 +1,67 @@
+@use '../styles/colors'
+
+$track-color: #eceff1
+$track-focus-color: #fbfbfc
+$track-height: 8px
+$thumb-height: 20px
+$thumb-width: 28px
+// Apple's minimum for touch targets. Much taller than the slider looks.
+$touch-height: 44px
+$shadow-color: rgba(colors.$black, 0.2)
+
+// Browsers drop a rule with a selector they don't know, so the ones for WebKit
+// and Firefox can't be combined.
+=track
+  height: $track-height
+  border-radius: 5px
+  background: $track-color
+  box-shadow: 1px 1px 1px $shadow-color, 0 0 1px $shadow-color
+  cursor: pointer
+  transition: background 0.2s ease
+
+// The transparent border makes the thumb easier to grab. A filter, because a
+// box-shadow would go around the border.
+=thumb
+  box-sizing: border-box
+  width: $thumb-width
+  height: $touch-height
+  border: 0 solid transparent
+  border-width: calc(($touch-height - $thumb-height) / 2) 0
+  border-radius: 10px / 22px
+  background: colors.$lightBlue padding-box
+  filter: drop-shadow(4px 4px 2px $shadow-color) drop-shadow(0 0 2px $shadow-color)
+  cursor: pointer
+
+[type='range']
+  appearance: none
+  display: block
+  width: 100%
+  height: $touch-height
+  // Cancels out the extra height, to keep the original spacing.
+  margin: 0.2rem 0 -0.5rem
+  background: none
+
+  &:focus-visible
+    outline: 2px solid colors.$white
+    outline-offset: 2px
+    border-radius: 5px
+
+  &::-webkit-slider-runnable-track
+    +track
+
+  &::-webkit-slider-thumb
+    +thumb
+    appearance: none
+    margin-top: calc(($track-height - $touch-height) / 2)
+
+  &::-moz-range-track
+    +track
+
+  &::-moz-range-thumb
+    +thumb
+
+  &:focus::-webkit-slider-runnable-track
+    background: $track-focus-color
+
+  &:focus::-moz-range-track
+    background: $track-focus-color

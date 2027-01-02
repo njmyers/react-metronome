@@ -404,7 +404,7 @@ describe('loading', () => {
 describe('the audio context', () => {
   test('resumes inside the click on Start', async () => {
     await mount(<App />);
-    const button = container.querySelector('button')!;
+    const button = [...container.querySelectorAll('button')].at(-1)!;
     expect(button.textContent).toBe('Start');
 
     let resumed = false;

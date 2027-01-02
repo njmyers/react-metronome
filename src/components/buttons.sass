@@ -1,0 +1,44 @@
+@use '../styles/colors'
+@use '../styles/mixins'
+
+.buttons
+  display: flex
+  gap: 6rem
+
+  +mixins.landscape-phone
+    gap: 2rem
+
+.button
+  position: relative
+  // Above the wand, whose box overlaps the buttons when it is rotated.
+  z-index: 1
+  width: 80px
+  padding: 8px 14px
+  border: none
+  border-radius: 8px
+  color: colors.$black
+  background: colors.$white
+  box-shadow: 3px 3px 7px 0 rgba(colors.$black, 0.2)
+  font: inherit
+  cursor: pointer
+  transition: opacity 0.25s ease
+  // No double-tap zoom, which would get in the way of tapping. Pinching works.
+  touch-action: manipulation
+
+  // Extends the touch target to at least 44px.
+  &::after
+    content: ''
+    position: absolute
+    inset: -5px 0
+
+  @media (hover: hover)
+    &:hover:enabled
+      opacity: 0.8
+
+  &:focus-visible
+    outline: 2px solid colors.$white
+    outline-offset: 3px
+
+  &:disabled
+    opacity: 0.5
+    cursor: default

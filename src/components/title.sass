@@ -1,0 +1,27 @@
+@use '../styles/mixins'
+
+.title
+  display: flex
+  justify-content: space-between
+  width: 100%
+  margin: 0 0 6%
+  font-size: 5em
+  font-weight: 400
+  text-transform: uppercase
+
+  +mixins.desktop
+    margin-bottom: 4%
+
+  +mixins.tablet
+    font-size: 4em
+
+  +mixins.large-phone
+    font-size: 3em
+
+  +mixins.small-phone
+    font-size: 2rem
+
+  +mixins.landscape-phone
+    grid-column: 1 / -1
+    margin-bottom: 0.5rem
+    font-size: 2rem
