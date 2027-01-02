@@ -26,3 +26,8 @@ $small-phone-width: 200px
 =small-phone
   @media (min-width: $small-phone-width) and (max-width: $large-phone-width - 1)
     @content
+
+// Not in the original. Overrides the mixins above, so include it last.
+=landscape-phone
+  @media (orientation: landscape) and (max-height: 500px)
+    @content

@@ -18,6 +18,7 @@ test('has the initial values of the original', () => {
     counter: 0,
     beats: 0,
     ms: 1000,
+    bpm: 60,
     beat: 4,
     running: false,
   });
@@ -81,6 +82,15 @@ describe('tempo', () => {
   ])('setMS($value) gives $ms ms', ({ value, ms }) => {
     getState().setMS(value);
     expect(getState().ms).toBe(ms);
+  });
+
+  test.each([
+    { bpm: 399, shown: 399 },
+    { bpm: 119.6, shown: 120 },
+    { bpm: 1000, shown: 400 },
+  ])('setBPM($bpm) shows $shown BPM', ({ bpm, shown }) => {
+    getState().setBPM(bpm);
+    expect(getState().bpm).toBe(shown);
   });
 
   test('changes without a reset', () => {

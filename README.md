@@ -1,6 +1,6 @@
 # Metronome
 
-A precise metronome, being rebuilt as a single [Tauri 2](https://v2.tauri.app/) app for the web, iOS, macOS and Android. The app is currently a placeholder; [docs/ROADMAP.md](docs/ROADMAP.md) has the plan and its progress is tracked in the repo's issues.
+A precise metronome, being rebuilt as a single [Tauri 2](https://v2.tauri.app/) app for the web, iOS, macOS and Android. The wand and tap tempo don't work yet; [docs/ROADMAP.md](docs/ROADMAP.md) has the plan and its progress is tracked in the repo's issues.
 
 ## Development
 
@@ -35,7 +35,10 @@ Netlify builds a preview of the web app for each pull request using `netlify.tom
 
 - `src/`: React and TypeScript frontend
   - `assets/`: sounds, artwork and the Lato font. Only files that are imported end up in the build.
-  - `styles/`: SASS, with the palette in `colors.sass`
+  - `components/`: the UI, each component next to its SASS
+  - `engine/`: the clock and the audio scheduler
+  - `store/`: the metronome's state
+  - `styles/`: shared SASS, with the palette in `colors.sass`
 - `src-tauri/`: Rust shell, Tauri config, capabilities and icons
 - `public/`: files served as they are
 - `docs/`: roadmap

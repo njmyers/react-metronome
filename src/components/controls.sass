@@ -1,0 +1,20 @@
+@use '../styles/mixins'
+
+.controls
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 1.4rem 2.4rem
+  width: 100%
+  font-size: 1.2em
+  // Above the figure, which overlaps it.
+  z-index: 2
+
+  +mixins.all-phone
+    grid-template-columns: 1fr
+
+  +mixins.landscape-phone
+    grid-template-columns: 1fr
+    align-self: center
+
+  label
+    display: block
