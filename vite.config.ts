@@ -1,6 +1,5 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-// @ts-expect-error type error without @types/node package
 import process from 'node:process';
 
 // Set by the Tauri CLI when developing on a physical mobile device.

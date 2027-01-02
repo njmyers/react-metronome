@@ -1,3 +1,5 @@
+const FRAME_DELAY = 1;
+
 /** The timing state one frame of the metronome loop reads. */
 export interface ClockState {
   /** Timestamp of the latest frame, in ms. */
@@ -13,10 +15,33 @@ export interface ClockState {
 /** What a frame updates. The tempo is not part of it. */
 export type ClockFrame = Omit<ClockState, 'ms'>;
 
-/** The metronome's timing math. Pure: the caller keeps the state and the time. */
+/**
+ * The metronome's clock: a loop that calls back every frame, and the math for
+ * each frame. The caller keeps the timing state.
+ */
 export class Clock {
+  /** Set for as long as the loop runs. Static, so there is only ever one loop. */
+  private static timeoutID: ReturnType<typeof setTimeout> | undefined;
+
   /**
-   * Computes the frame at `now`.
+   * Calls `onFrame` with the current time on every frame until `stop`. Does
+   * nothing if the loop is already running.
+   *
+   * Keep `setTimeout`: `requestAnimationFrame` pauses in the background and is
+   * tied to the display's refresh rate.
+   */
+  static start(onFrame: (now: number) => void): void {
+    if (Clock.timeoutID === undefined) Clock.schedule(onFrame);
+  }
+
+  /** Cancels the loop. */
+  static stop(): void {
+    clearTimeout(Clock.timeoutID);
+    Clock.timeoutID = undefined;
+  }
+
+  /**
+   * Computes the frame at `now`. Pure.
    *
    * The beat is decided on the previous state, before the elapsed time is added,
    * so a beat registers one frame after `counter` reaches `ms`. A frame advances
@@ -40,6 +65,14 @@ export class Clock {
       counter: prev.counter + difference,
       beats: prev.beats,
     };
+  }
+
+  private static schedule(onFrame: (now: number) => void): void {
+    Clock.timeoutID = setTimeout(() => {
+      // Schedule first, so that `onFrame` can stop the loop.
+      Clock.schedule(onFrame);
+      onFrame(performance.now());
+    }, FRAME_DELAY);
   }
 
   /** Whether the current beat is complete, so the next frame starts a new one. */

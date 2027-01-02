@@ -1,8 +1,11 @@
 import base from './assets/base.svg';
 import wand from './assets/wand.svg';
+import { useClock } from './engine/useClock';
 import './styles/placeholder.sass';
 
 function App() {
+  useClock();
+
   return (
     <main className="placeholder">
       <figure className="placeholder_figure">
